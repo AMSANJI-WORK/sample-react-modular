@@ -1,0 +1,58 @@
+{
+  "name": "sample-react-modular",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src e2e",
+    "test": "vitest run src",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src e2e *.ts *.js *.json *.md docs",
+    "check": "pnpm format:check && pnpm lint && pnpm test && pnpm build",
+    "format:check": "prettier --check src e2e *.ts *.js *.json *.md docs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "@tanstack/react-query": "^5.90.0",
+    "zod": "^4.3.0",
+    "lucide-react": "^0.562.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/vazirmatn": "^5.2.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@tanstack/eslint-plugin-query": "^5.90.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "typescript-eslint": "^8.53.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "@playwright/test": "1.66.1",
+    "prettier": "^3.7.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.0",
+    "@axe-core/playwright": "^4.11.0",
+    "jsdom": "^27.4.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}
